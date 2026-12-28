@@ -1,41 +1,43 @@
 # Skill Repository
 
-个人研究项目Claude Code Skill集合，每个skill封装一个项目的核心工作流。
+一组 Claude Code 技能。每个技能对应一个研究项目，用来加载该项目的上下文，再按任务往下做。
+
+## 包含的技能
+
+| 技能 | 用途 | 相关公开仓库 |
+| --- | --- | --- |
+| `/clf-sim` | 生物启发式认知架构实验 | [civis_lucri_faber](https://github.com/RomanCohort/civis_lucri_faber) |
+| `/censor-mer` | 微表情识别 | [Censor-MER](https://github.com/RomanCohort/Censor-MER) |
+| `/confluencia` | circRNA 药物发现计算平台 | [confluencia](https://github.com/RomanCohort/confluencia) |
+| `/igem-sama` | iGEM 虚拟主播 | [Archiva](https://github.com/RomanCohort/Archiva) |
+| `/tnbc-sim` | 三阴性乳腺癌与肿瘤微环境仿真 | [Confluencia-3.0](https://github.com/RomanCohort/Confluencia-3.0) |
+| `/torusfold` | circRNA 三维结构预测 | [TorusFold-scheme2-rl](https://github.com/RomanCohort/TorusFold-scheme2-rl) |
+
+技能文件在 `.claude/commands/`。其中几份仍写着本机路径，例如 `D:/civis_lucri_faber`。在另一台机器上使用前，先把这些路径改成你自己的克隆位置。
 
 ## 安装
 
-```bash
-# 方法1: 复制到全局commands目录
-cp .claude/commands/*.md ~/.claude/commands/
+把命令文件复制到 Claude Code 的全局命令目录：
 
-# 方法2: 设置环境变量（推荐）
-export CLAUDE_COMMANDS_DIR="/d/skill-repo/.claude/commands"
+```bash
+git clone https://github.com/RomanCohort/skill-repo.git
+cp skill-repo/.claude/commands/*.md ~/.claude/commands/
 ```
 
-## Skill列表
+也可以让 Claude Code 直接读取本仓库的命令目录：
 
-| Skill | 项目 | 功能 |
-|-------|------|------|
-| `/clf-sim` | Civis Lucri-Faber | 仿生认知AI + 精神药理学沙盒 |
-| `/censor-mer` | CENSOR | 微表情识别双通路系统 |
-| `/confluencia` | Confluencia | circRNA药物发现多任务平台 |
-| `/igem-sama` | IGEM-sama | AI虚拟主播系统 |
-| `/tnbc-sim` | TNBC Simulacrum | 仿生TNBC模拟 |
-| `/torusfold` | TorusFold | circRNA 3D结构预测 |
+```bash
+export CLAUDE_COMMANDS_DIR="$PWD/skill-repo/.claude/commands"
+```
 
-## 使用方式
+把路径换成你实际克隆的位置。
 
-在Claude Code中直接输入skill名称即可触发，AI会：
-1. 加载项目上下文
-2. 询问具体任务
-3. 执行并在关键步骤请求确认
+## 使用
 
-## 项目映射
+在 Claude Code 里输入技能名。技能会先载入对应项目的背景，再询问这次要做的具体任务。关键步骤需要确认后才会继续。
 
-| 项目 | 路径 | README |
-|------|------|--------|
-| CLF | D:/civis_lucri_faber | [README.md](D:/civis_lucri_faber/README.md) |
-| CENSOR | D:/censor | [README.md](D:/censor/README.md) |
-| Confluencia | D:/confluencia-igem | [README.md](D:/confluencia-igem/README.md) |
-| IGEM-sama | D:/IGEM-sama | - |
-| TNBC | D:/tnbc_simulacrum | - |
+各项目的安装和运行方式以对应仓库的 README 为准。
+
+## 许可证
+
+见 [LICENSE](LICENSE)。
